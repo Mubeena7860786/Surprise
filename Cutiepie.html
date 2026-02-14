@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<title>For Anijar 💗</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+color:white;
+text-align:center;
+background:black;
+overflow:hidden;
+}
+
+/* ONLINE AURORA VIDEO */
+video{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-3;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:linear-gradient(#000000aa,#12000fcc);
+z-index:-2;
+}
+
+/* INTRO GIFT */
+#intro{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:30;
+}
+
+.gift{
+font-size:90px;
+cursor:pointer;
+animation:bounce 1.4s infinite alternate;
+}
+
+@keyframes bounce{
+to{transform:translateY(-15px)}
+}
+
+/* NAME STYLE */
+.glow{
+font-family:'Playfair Display',serif;
+font-size:42px;
+margin-top:20px;
+background:linear-gradient(90deg,#ffd6ec,#ff7ac8,#ffd6ec);
+-webkit-background-clip:text;
+color:transparent;
+animation:shine 6s linear infinite;
+}
+
+@keyframes shine{
+to{background-position:400px}
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 8s linear forwards;
+}
+
+@keyframes float{
+to{transform:translateY(-120vh)}
+}
+
+/* TEXT */
+#typing{
+padding:20px;
+font-size:20px;
+max-width:720px;
+margin:auto;
+min-height:150px;
+}
+
+/* BUTTON */
+.btn{
+padding:12px 24px;
+border:none;
+border-radius:30px;
+background:#ff7ac8;
+color:white;
+margin:8px;
+}
+
+/* CAKE */
+.cake{
+font-size:90px;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* SECRET */
+#secret{
+display:none;
+position:fixed;
+inset:0;
+background:#000000f0;
+padding:40px 20px;
+z-index:20;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ONLINE AURORA VIDEO SOURCE -->
+<video autoplay muted loop playsinline>
+<source src="https://cdn.coverr.co/videos/coverr-northern-lights-1570/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- INTRO -->
+<div id="intro">
+<div class="gift" onclick="start()">🎁</div>
+<p>Tap the gift</p>
+</div>
+
+<!-- MUSIC (optional local file) -->
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<h2 class="glow">Shonamoni wishing Anijar 💗</h2>
+
+<div id="count"></div>
+<div id="age"></div>
+
+<div id="typing"></div>
+
+<div class="cake" onclick="celebrate()">🎂</div>
+<p>Tap cake</p>
+
+<button class="btn" onclick="unlock()">Secret</button>
+
+<div id="secret">
+<h2 style="font-family:'Playfair Display',serif">💌 From my heart…</h2>
+
+<p style="max-width:650px;margin:auto;font-size:20px">
+You are one of those rare people who quietly become important.
+
+Your presence brings warmth,  
+your smile brings calm,  
+and your happiness truly matters to me.
+
+May life keep giving you beautiful reasons to smile  
+today and always.
+
+<b>Loads of love, sweetheart 💗</b>
+</p>
+
+<br>
+<button class="btn" onclick="secret.style.display='none'">Close</button>
+</div>
+
+<script>
+
+/* START */
+function start(){
+intro.style.display="none";
+
+/* play music if file exists */
+let m=document.getElementById("music");
+if(m) m.play().catch(()=>{});
+
+hearts();
+typing();
+countdown();
+}
+
+/* HEARTS */
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(16+Math.random()*26)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+}
+
+/* COUNTDOWN + AGE */
+function countdown(){
+setInterval(()=>{
+let now=new Date();
+let target=new Date(now.getFullYear(),1,16);
+if(now>target) target.setFullYear(target.getFullYear()+1);
+
+let diff=target-now;
+let d=Math.floor(diff/86400000);
+let h=Math.floor(diff/3600000)%24;
+let m=Math.floor(diff/60000)%60;
+
+count.innerHTML=`🎉 Birthday in ${d}d ${h}h ${m}m`;
+age.innerHTML=`Turning ${now.getFullYear()-2000} ✨`;
+
+},1000);
+}
+
+/* TYPING LETTER */
+let msg=`Some people enter life softly…
+yet everything feels brighter with them around.
+
+Your presence feels comforting,
+your smile feels important,
+and your happiness quietly means a lot to me.
+
+Today is about celebrating you. 💫`;
+
+let i=0;
+function typing(){
+if(i<msg.length){
+typing.innerHTML+=msg[i++];
+setTimeout(typing,35);
+}
+}
+
+/* CONFETTI */
+function celebrate(){
+for(let i=0;i<70;i++){
+let d=document.createElement("div");
+d.style.position="fixed";
+d.style.top="-10px";
+d.style.left=Math.random()*100+"vw";
+d.style.width="8px";
+d.style.height="12px";
+d.style.background=`hsl(${Math.random()*360},100%,70%)`;
+d.style.animation="fall 4s linear forwards";
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),4000);
+}
+}
+
+/* PASSWORD */
+function unlock(){
+let p=prompt("Enter password:");
+if(p==="shonamoni") secret.style.display="block";
+}
+
+</script>
+
+</body>
+</html>
+
